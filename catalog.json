@@ -1,0 +1,519 @@
+{
+  "service": "Listingrail",
+  "baseUrl": "https://listingrail.com",
+  "docsUrl": "https://listingrail.com/docs/",
+  "pricingUrl": "https://listingrail.com/pricing/",
+  "signupUrl": "https://listingrail.com/signup/",
+  "mcpUrl": "https://listingrail.com/mcp/",
+  "verifiedAt": "2026-12-25",
+  "portalCount": 24,
+  "countries": [
+    "AE",
+    "CA",
+    "DE",
+    "ES",
+    "FR",
+    "GB",
+    "IE",
+    "IT",
+    "NL",
+    "PL",
+    "PT",
+    "SE",
+    "US"
+  ],
+  "endpoints": {
+    "search": {
+      "method": "POST",
+      "path": "/v1/listings/search",
+      "description": "Search live sale or rental listings across 24 US, UK, EU, and UAE portals in one normalized JSON schema.",
+      "mppUsdcAmount": "0.05",
+      "defaultListingsIncluded": 25,
+      "mppStripeAmount": "0.50",
+      "stripeBatchListingsIncluded": 250
+    },
+    "details": {
+      "method": "POST",
+      "path": "/v1/listings/details",
+      "description": "Fetch the full record of one listing by URL (supported on portals with details=true: realtor, redfin-rentals, craigslist).",
+      "mppUsdcAmount": "0.02",
+      "defaultListingsIncluded": 1,
+      "mppStripeAmount": "0.50",
+      "stripeBatchListingsIncluded": 1
+    },
+    "history": {
+      "method": "GET",
+      "path": "/v1/listings/{source}/{listing_id}/history",
+      "description": "Read stored first_seen, last_seen, current facts, and recorded price changes since 2026-11-13.",
+      "mppUsdcAmount": "0.02",
+      "defaultListingsIncluded": 1,
+      "mppStripeAmount": "0.50",
+      "stripeBatchListingsIncluded": 1
+    }
+  },
+  "directPlans": [
+    {
+      "name": "Free",
+      "price": "$0",
+      "credits": 250,
+      "billing": "once",
+      "monitors": 0,
+      "url": "https://listingrail.com/signup/"
+    },
+    {
+      "name": "Quick Pack",
+      "price": "$9",
+      "credits": 2500,
+      "billing": "once",
+      "monitors": 1,
+      "url": "https://listingrail.com/pricing/"
+    },
+    {
+      "name": "Lite",
+      "price": "$10/mo",
+      "credits": 2500,
+      "billing": "monthly",
+      "monitors": 1,
+      "url": "https://listingrail.com/pricing/"
+    },
+    {
+      "name": "Starter",
+      "price": "$49/mo ($470/yr)",
+      "credits": 25000,
+      "billing": "monthly_or_annual",
+      "monitors": 3,
+      "url": "https://listingrail.com/pricing/"
+    },
+    {
+      "name": "Growth",
+      "price": "$149/mo ($1,430/yr)",
+      "credits": 90000,
+      "billing": "monthly_or_annual",
+      "monitors": 10,
+      "url": "https://listingrail.com/pricing/"
+    },
+    {
+      "name": "Feed",
+      "price": "$499/mo ($4,790/yr)",
+      "credits": 250000,
+      "billing": "monthly_or_annual",
+      "monitors": "unlimited",
+      "url": "https://listingrail.com/pricing/"
+    }
+  ],
+  "sources": [
+    {
+      "source": "zillow",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "sale"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, ZIP code or Zillow search link, e.g. 'Austin, TX'",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "Austin, TX"
+    },
+    {
+      "source": "realtor",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, ZIP code, county or address, e.g. 'Austin, TX' or '78704'",
+      "details": true,
+      "creditsPerRow": 1,
+      "sampleLocation": "Austin, TX"
+    },
+    {
+      "source": "zillow-rentals",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state or ZIP code, e.g. 'Austin, TX'",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "Austin, TX"
+    },
+    {
+      "source": "redfin",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "sale"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, e.g. 'Miami, FL'",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "Miami, FL"
+    },
+    {
+      "source": "redfin-rentals",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, e.g. 'San Francisco, CA'",
+      "details": true,
+      "creditsPerRow": 1,
+      "sampleLocation": "San Francisco, CA"
+    },
+    {
+      "source": "zumper",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, e.g. 'San Francisco, CA' (sent as the slug san-francisco-ca)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "Austin, TX"
+    },
+    {
+      "source": "padmapper",
+      "countries": [
+        "US",
+        "CA"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state or province, e.g. 'Toronto, ON'",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "Toronto, ON"
+    },
+    {
+      "source": "apartments-com",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, e.g. 'Austin, TX'",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "Chicago, IL"
+    },
+    {
+      "source": "craigslist",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "Craigslist site code, e.g. 'sfbay', 'newyork', 'losangeles'",
+      "details": true,
+      "creditsPerRow": 1,
+      "sampleLocation": "sfbay"
+    },
+    {
+      "source": "rightmove",
+      "countries": [
+        "GB"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "UK town, area, outcode or postcode, or a Rightmove search link (a link keeps its own filters)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "Manchester"
+    },
+    {
+      "source": "zoopla",
+      "countries": [
+        "GB"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [],
+      "location": "UK town, area, London borough or outcode, or a Zoopla search link (a link keeps its own price and bedroom filters)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "SW11"
+    },
+    {
+      "source": "idealista",
+      "countries": [
+        "ES",
+        "IT",
+        "PT"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "Place name ('madrid', 'roma, it', 'lisboa, pt') or an Idealista search link (a link keeps its own filters)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "madrid"
+    },
+    {
+      "source": "immobiliare",
+      "countries": [
+        "IT"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "Italian city or town by its Italian name, e.g. 'Milano', 'Roma', 'Orvieto' (not 'Milan' or 'Rome')",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "milano"
+    },
+    {
+      "source": "immobilienscout24",
+      "countries": [
+        "DE"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [],
+      "location": "German city or district, e.g. 'Berlin' or 'M\u00fcnchen' (apartments)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "berlin"
+    },
+    {
+      "source": "kleinanzeigen",
+      "countries": [
+        "DE"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [
+        "maxPrice"
+      ],
+      "location": "German city as written in Kleinanzeigen links, e.g. 'berlin', 'hamburg' (apartments)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "berlin"
+    },
+    {
+      "source": "fotocasa",
+      "countries": [
+        "ES"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [],
+      "location": "Spanish city, e.g. 'madrid', or a Fotocasa search link (for price filters)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "barcelona"
+    },
+    {
+      "source": "funda",
+      "countries": [
+        "NL"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "Dutch city, town or village as Funda names it, e.g. 'Amsterdam', 'Den Haag', 'Urk'",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "amsterdam"
+    },
+    {
+      "source": "leboncoin",
+      "countries": [
+        "FR"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "French city or town by its French name as written, e.g. 'Paris', 'Lyon', 'Sarlat-la-Can\u00e9da'",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "paris"
+    },
+    {
+      "source": "daft",
+      "countries": [
+        "IE"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [],
+      "location": "Irish place as written in Daft links, e.g. 'dublin-city', 'cork', or 'ireland'",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "dublin"
+    },
+    {
+      "source": "otodom",
+      "countries": [
+        "PL"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [],
+      "location": "Polish city or town by name ('Warszawa', 'Krak\u00f3w', 'Nidzica'), the place path from an Otodom link ('mazowieckie/warszawa/warszawa/warszawa'), or 'cala-polska' (apartments)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "warszawa"
+    },
+    {
+      "source": "imovirtual",
+      "countries": [
+        "PT"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [],
+      "location": "Portuguese district, town or parish by name ('lisboa', 'Almada', 'Pa\u00e7os de Ferreira'), or the place path from an Imovirtual link ('setubal/almada'); apartments, no postcodes",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "lisboa"
+    },
+    {
+      "source": "hemnet",
+      "countries": [
+        "SE"
+      ],
+      "kinds": [
+        "sale"
+      ],
+      "filters": [],
+      "location": "A hemnet.se search link, or a Hemnet location id (Stockholm is 17744)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "stockholm"
+    },
+    {
+      "source": "bayut",
+      "countries": [
+        "AE"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [],
+      "location": "UAE city, e.g. 'dubai', 'abu-dhabi', or a Bayut search link (for areas and filters)",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "dubai"
+    },
+    {
+      "source": "propertyfinder",
+      "countries": [
+        "AE"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [],
+      "location": "UAE area or community, e.g. 'Dubai Marina', or a Property Finder search link",
+      "details": false,
+      "creditsPerRow": 1,
+      "sampleLocation": "dubai"
+    }
+  ]
+}

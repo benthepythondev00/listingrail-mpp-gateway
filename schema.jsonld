@@ -1,0 +1,42 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Listingrail MPP Gateway",
+      "description": "Open-source Machine Payments Protocol (MPP) HTTP 402 and MCP JSON-RPC -32042 payment gateway for Listingrail's 24-portal real estate listings API supporting Stripe Shared Payment Tokens (SPT) and Tempo USDC stablecoin rails.",
+      "codeRepository": "https://github.com/benthepythondev00/listingrail-mpp-gateway",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": [
+        "JavaScript",
+        "Python"
+      ],
+      "runtimePlatform": [
+        "Node.js 20+",
+        "Python 3.10+"
+      ],
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Organization",
+        "name": "Listingrail",
+        "url": "https://listingrail.com/"
+      },
+      "isBasedOn": [
+        "https://mpp.dev/",
+        "https://listingrail.com/docs/"
+      ]
+    },
+    {
+      "@type": "WebAPI",
+      "name": "Listingrail MPP HTTP 402 Real Estate API",
+      "description": "OpenAPI 3.1 discovery and HTTP 402 WWW-Authenticate: Payment gateway wrapping Listingrail's 24 live property portals across 13 countries for autonomous AI agents.",
+      "documentation": "https://github.com/benthepythondev00/listingrail-mpp-gateway#readme",
+      "provider": {
+        "@type": "Organization",
+        "name": "Listingrail",
+        "url": "https://listingrail.com/"
+      }
+    }
+  ]
+}

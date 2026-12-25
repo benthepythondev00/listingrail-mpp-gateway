@@ -1,0 +1,41 @@
+{
+  "name": "listingrail-mpp-gateway",
+  "version": "1.0.0",
+  "description": "Machine Payments Protocol (MPP) HTTP 402 and MCP JSON-RPC -32042 payment gateway for Listingrail's 24-portal real estate API supporting Stripe Shared Payment Tokens (SPT) and Tempo USDC rails.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "listingrail-mpp-gateway": "./src/http_server.mjs",
+    "listingrail-mpp-mcp": "./src/mcp_server.mjs"
+  },
+  "scripts": {
+    "start": "node src/http_server.mjs",
+    "start:mcp": "node src/mcp_server.mjs",
+    "test": "node --test tests/test_mpp_http.mjs tests/test_mcp_402.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mpp",
+    "machine-payments-protocol",
+    "http-402",
+    "stripe",
+    "usdc",
+    "tempo",
+    "mcp",
+    "listingrail",
+    "real-estate-api",
+    "ai-agents",
+    "payment-required"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benthepythondev00/listingrail-mpp-gateway.git"
+  },
+  "homepage": "https://listingrail.com/",
+  "optionalDependencies": {
+    "mppx": "^0.24.1",
+    "stripe": "^18.0.0"
+  }
+}

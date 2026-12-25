@@ -1,0 +1,20 @@
+# Listingrail MPP Gateway
+> MIT-licensed Machine Payments Protocol (MPP) HTTP 402 and MCP JSON-RPC -32042 payment gateway wrapping Listingrail's 24 live property portals across 13 countries with Stripe Shared Payment Tokens (SPT) and Tempo USDC micropayments.
+
+## Discovery endpoints (free, HTTP 200)
+- GET /health: Gateway status, protocol version, supported rails (tempo, stripe), and portal count (24).
+- GET /openapi.json: OpenAPI 3.1.0 specification with x-payment-info offers for MPPScan and mpp.dev discovery.
+- GET /v1/sources: All 24 supported portals (Zillow, Redfin, Realtor.com, Zumper, PadMapper, Apartments.com, Craigslist, Rightmove, Zoopla, Idealista, Immobiliare, ImmoScout24, Kleinanzeigen, Fotocasa, Funda, Leboncoin, Daft, Otodom, Imovirtual, Hemnet, Bayut, PropertyFinder).
+- GET /v1/demo: Keyless sample listings proxied from Listingrail.
+
+## Paid MPP endpoints (HTTP 402 WWW-Authenticate: Payment)
+- POST /v1/listings/search: 0.05 USDC (up to 25 listings) via Tempo or $0.50 USD (up to 250 listings) via Stripe SPT.
+- POST /v1/listings/details: 0.02 USDC via Tempo or $0.50 USD via Stripe SPT (realtor, redfin-rentals, craigslist).
+- GET /v1/listings/{source}/{listing_id}/history: 0.02 USDC via Tempo or $0.50 USD via Stripe SPT.
+
+## Official Listingrail links
+- [Listingrail Homepage](https://listingrail.com/): Unified 24-portal real estate listings API, monitors, and bulk feeds.
+- [Free API Key Signup](https://listingrail.com/signup/): 250 free credits, no credit card required.
+- [Pricing & Plans](https://listingrail.com/pricing/): $9 Quick Pack, $10/mo Lite, $49/mo Starter, $149/mo Growth, $499/mo Feed.
+- [API Documentation](https://listingrail.com/docs/): Full REST API reference and unified listing schema.
+- [Hosted MCP Server](https://listingrail.com/mcp/): Remote MCP endpoint for Claude, Cursor, Windsurf, and ChatGPT.
